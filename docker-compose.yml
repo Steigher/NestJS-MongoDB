@@ -1,0 +1,23 @@
+services:
+  mongodb:
+    image: mongo:latest
+    container_name: nestjs-mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_DATABASE: nestjs_tutorial
+    volumes:
+      # Persist MongoDB data in a named volume
+      - mongodb_data:/data/db
+      - mongodb_config:/data/configdb
+    networks:
+      - nestjs-network
+
+volumes:
+  mongodb_data:
+  mongodb_config:
+
+networks:
+  nestjs-network:
+    driver: bridge
